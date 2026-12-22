@@ -1,6 +1,18 @@
 # LeanBornRuleDerivation
 
-**v0.3.0 · Exact spin weights and deterministic detector tests in V3.7**
+**v0.4.0 · Exact spin weights and deterministic detector tests in V3.7**
+
+## What the new theorems establish
+
+[Unique](LeanBornRuleDerivation/Unique.lean) proves that each nonzero transverse input has one positive preparation axis. Given a unit analyzer, reconstruction and the two opposite half-spin eigenvalues force both components. This uses the existing cubical spin operator. It does not prove that every instrument must implement that operator.
+
+[Live](LeanBornRuleDerivation/Live.lean) starts with two spatially constant layers. The transverse Ψ amplitudes are multiples of the same nonzero pair and χ starts at two arbitrary complex triples. Both fields evolve. A real multiplier in the update preserves the signed area of successive amplitudes. With a positive step and positive starting area, the local charge stays positive and both fractions persist at every update. [Bridge](LeanBornRuleDerivation/Bridge.lean) identifies that charge with the odd kinetic response using the actual forward difference. The theorem covers every free history with those initial layers. Uniformity makes the spatial differences zero. No claim of nonlinear stability or propagation follows.
+
+[Arms](LeanBornRuleDerivation/Arms.lean) and [Overlap](LeanBornRuleDerivation/Overlap.lean) use a different, nonuniform history. Before the input is known, prepare two references for each spin direction, a quarter turn apart, and leave a fifth face blank. The native update supplies the same signal factor 4h² at each face. The blank and two intensity differences recover the real and imaginary parts of a complex overlap. The meter sums their squares and divides by the measured reference and blank powers. Lean proves both denominators are positive for nonzero input and h > 0. This reconstruction requires phase references and an intensity measurement. The references are prepared initial conditions. The meter is analysis performed after the update.
+
+[combined](LeanBornRuleDerivation/Bridge.lean) compares three settings at the same polarization. They are the periodic rest readout, a uniform nonlinear trajectory and a one-update face experiment. Their fractions agree for every nonzero input and every unit analyzer. The detector never calls the spin filter to compute an intensity. No angle law, fitted coefficient or outcome rule is passed to the field evolution.
+
+See [the adversarial review](REVIEW.md) for the assumptions and the limit of the probability claim.
 
 ## What changes when the analyzer turns?
 

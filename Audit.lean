@@ -55,6 +55,16 @@ run_cmd do
       (``C19Born.Angles.benchmarks, [``C19Born.Angles.original, ``C19Born.Angles.aligned_share]),
       (``C19Born.Angles.central, [``C19Born.source, ``C19Born.Angles.agreement]),
       (``preparations, [``C19Pauli.Contact.reference_spin]),
+      (``C19Born.Angles.unique_split, [``C19Born.Angles.forced, ``C19Pauli.block]),
+      (``C19Born.Optics.discrete_charge, [``C19Born.Live.kinetic, ``C19Pauli.Action.phase_odd]),
+      (``C19Born.Optics.arbitrary_solution, [``unique_run, ``unique_step, ``C19Born.Live.all_steps]),
+      (``C19Born.Live.kinetic, [``C19Pauli.Action.phase_odd]),
+      (``C19Born.Live.all_steps, [``C19Born.Live.closes, ``C19Born.Live.preserves,
+        ``C19Born.Live.scaled, ``free, ``gradient, ``C19Born.Angles.agreement]),
+      (``C19Born.Optics.combined, [``C19Born.Optics.analyzer_exists,
+        ``C19Born.Optics.meter_angle, ``C19Born.Optics.response, ``C19Born.Optics.overlap_angle,
+        ``C19Born.Angles.unique_axis, ``C19Born.Live.all_steps, ``C19Born.Angles.weights_from_action,
+        ``LeanEinstein.v37_site_slope, ``LeanEinstein.V37Substrate.action]),
       (``no_universal_half, [``free, ``distinct_inputs, ``Finite.exists_infinite_fiber, ``no_half])] do
     let mut todo := [root]
     let mut seen : NameSet := {}

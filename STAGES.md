@@ -70,3 +70,25 @@ and a strict winner. Neither is a premise here.
    at the pins above to derive their normalized relation to the projections.
    Test additivity on those orthogonal components including zero channels.
    This is a readout calculation. The field update contains no filter.
+
+## v0.4.0 · Live charge, unique analysis and detector intensity
+
+At Born d084829266a6b7b1f13e3580eb361b6866cb2d6e reuse Evolution.free,
+unique_run, Angles.weights_from_action, charge_at_rest, axis_aligned,
+realize and agreement. Use the same pinned Core 256162ba4119650411258c4776638458ad21a481
+and Pauli 4d6ca526f85882fa2899958dbd1c8ad18bd9f071. Use Pauli filter_scale
+and the exact complex block. Keep the mixed-frequency and pointwise
+counterexamples from Dirac 3dea633b9ffa47e35a7635211b951ea493977ada.
+
+
+9. Prove charge conservation directly on two consecutive layers of the
+   free uniform history on the infinite C19 lattice. Use per-site pairing
+   and compare its fractions to periodic rest data. Do not identify the
+   backgrounds or replace a discrete velocity by a continuum derivative.
+10. Derive uniqueness of both eigencomponents by linear reconstruction
+    and of the preparation direction from a nonzero spinor.
+11. Test a separate nonuniform preparation with transverse references on
+    four faces and a blank face. Derive the two quadratures from intensity
+    changes and compare the measured fractions for a single incident
+    polarization against the charges. Do not feed the diagnostic back
+    into either equation or infer click frequencies from it.
