@@ -92,3 +92,18 @@ counterexamples from Dirac 3dea633b9ffa47e35a7635211b951ea493977ada.
     changes and compare the measured fractions for a single incident
     polarization against the charges. Do not feed the diagnostic back
     into either equation or infer click frequencies from it.
+
+## v0.4.1 · Detector result and LeanPool parity
+
+12. At source `08d5120fe813f947bc132ff80fb23327c572aada`, combine
+    `Memory.two_contacts`, `Memory.stronger_labels` and `central_halves`
+    in one history as in LeanPool #1497 at
+    `fb60148da8353a094ea6c0f78b6ca5def49abaf7`. Use the same nonzero
+    inputs, both starting layers and every sampling schedule. Preserve the
+    restriction to sufficiently small nonzero steps for the joint result.
+    Keep the Core and Pauli pins above. Check the eight submission statements
+    against source declarations without importing LeanPool.
+13. Distinguish the uniform history (each initial χ layer spatially constant,
+    with possibly different values) from the prescribed probe and the
+    exchange-symmetric detector. Retain the reset counterexample as a
+    corollary of the infinite pigeonhole principle.

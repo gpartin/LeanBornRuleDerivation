@@ -1,14 +1,14 @@
 # LeanBornRuleDerivation
 
-**v0.4.0 · Exact spin weights and deterministic detector tests in V3.7**
+**v0.4.1 · Exact spin weights and deterministic detector tests in V3.7**
 
 ## What the new theorems establish
 
 [Unique](LeanBornRuleDerivation/Unique.lean) proves that each nonzero transverse input has one positive preparation axis. Given a unit analyzer, reconstruction and the two opposite half-spin eigenvalues force both components. This uses the existing cubical spin operator. It does not prove that every instrument must implement that operator.
 
-[Live](LeanBornRuleDerivation/Live.lean) starts with two spatially constant layers. The transverse Ψ amplitudes are multiples of the same nonzero pair and χ starts at two arbitrary complex triples. Both fields evolve. A real multiplier in the update preserves the signed area of successive amplitudes. With a positive step and positive starting area, the local charge stays positive and both fractions persist at every update. [Bridge](LeanBornRuleDerivation/Bridge.lean) identifies that charge with the odd kinetic response using the actual forward difference. The theorem covers every free history with those initial layers. Uniformity makes the spatial differences zero. No claim of nonlinear stability or propagation follows.
+[`Live.all_steps`](LeanBornRuleDerivation/Live.lean) starts with spatially uniform Ψ and χ on **each of the two initial layers**. The transverse Ψ amplitudes are multiples of the same nonzero pair. Each layer has a constant χ triple, and those two triples may differ. Both fields evolve. Uniformity makes the spatial differences vanish. A real multiplier in the update preserves the signed area of successive amplitudes. With a positive step and positive starting area, the local charge stays positive and both fractions persist at every update. [Bridge](LeanBornRuleDerivation/Bridge.lean) identifies that charge with the odd kinetic response using the actual forward difference. The theorem covers every free history with those initial layers. No claim of nonlinear stability or propagation follows.
 
-[Arms](LeanBornRuleDerivation/Arms.lean) and [Overlap](LeanBornRuleDerivation/Overlap.lean) use a different, nonuniform history. Before the input is known, prepare two references for each spin direction, a quarter turn apart, and leave a fifth face blank. The native update supplies the same signal factor 4h² at each face. The blank and two intensity differences recover the real and imaginary parts of a complex overlap. The meter sums their squares and divides by the measured reference and blank powers. Lean proves both denominators are positive for nonzero input and h > 0. This reconstruction requires phase references and an intensity measurement. The references are prepared initial conditions. The meter is analysis performed after the update.
+[Arms](LeanBornRuleDerivation/Arms.lean) and [Overlap](LeanBornRuleDerivation/Overlap.lean) use a separate, nonuniform experiment. On the first layer, prepare two references for each spin direction, a quarter turn apart, and leave a fifth face blank. The second layer contains a prescribed single-site Ψ pulse. Both layers start with axial χ. The native update supplies the same signal factor 4h² at each face. The blank and two intensity differences recover the real and imaginary parts of a complex overlap. The meter sums their squares and divides by the measured reference and blank powers. Lean proves both denominators are positive for nonzero input and h > 0. The meter analyzes the field after the update.
 
 [combined](LeanBornRuleDerivation/Bridge.lean) compares three settings at the same polarization. They are the periodic rest readout, a uniform nonlinear trajectory and a one-update face experiment. Their fractions agree for every nonzero input and every unit analyzer. The detector never calls the spin filter to compute an intensity. No angle law, fitted coefficient or outcome rule is passed to the field evolution.
 
@@ -38,14 +38,13 @@ The [benchmarks](LeanBornRuleDerivation/Angles.lean) use one fixed input, either
 
 ## What happens in a detector?
 
-Does a sideways spin measurement give one definite result per trial and equal counts over many trials? We separated four questions in Lean.
+Does a sideways spin measurement give one definite result per trial and equal counts over many trials?
 
 | Question | Result | Proof |
 |---|---|---|
 | Does the central input split evenly between the two transverse projections? | Yes. Each squared projection is half the input's squared norm. | [central_halves](LeanBornRuleDerivation/Apparatus.lean) |
 | Do identical opposed arms select a single winner? | No in this preparation. Both arms respond and remain tied at every update. | [joint_detector](LeanBornRuleDerivation.lean) |
-| Does retained memory break the tie? | No for this matched lab, even with two separate responses. Strict winners total zero on each side for any number of readings. | [two_contacts](LeanBornRuleDerivation/Contacts.lean) and [diagnostic](LeanBornRuleDerivation/Records.lean) |
-| Does varying the phase guarantee equal counts for a deterministic reset detector? | No. Even distinct phases can give the same answer on every trial. | [no_universal_half](LeanBornRuleDerivation/Trials.lean) |
+| Does retained memory break the tie? | In this symmetric preparation, two distinct responses coexist with equal positive central weights and zero strict wins on either side. | [equal_weights_no_wins](LeanBornRuleDerivation/Records.lean) |
 
 **The step from weights to outcome probabilities remains open.** Equal weights in a single field do not tell us which arm records an event or how often that arm wins. No probability measure, noise, threshold, collapse or tie breaker enters the evolution.
 
@@ -74,11 +73,13 @@ Reflect the lattice through the plane between the arms and flip the second inter
 
 The χ factors are component 2 on layer 2, after the first response. The lag and negative sign come from the stored previous layer. The edge term uses the original C19 weight. The nonzero result holds for nonzero w and t at every sufficiently small positive step for each fixed preparation. Symmetry and the counting result hold for every step. Removing an input is a separate control history. The main trajectory evolves uninterrupted.
 
-[Records](LeanBornRuleDerivation/Records.lean) tests strict wins of the Pauli strengths at any sequence of observation times. **Zero up and zero down** means every trial is unresolved. The fraction among resolved trials is undefined. The earlier reset argument is unnecessary here.
+[`Memory.equal_weights_no_wins`](LeanBornRuleDerivation/Records.lean) combines the equal input weights, both receiver contrasts and strict counts for the **same freely evolving history** at every sufficiently small nonzero step. Any sampling schedule gives zero strict wins on either side. All readings are tied, so the fraction among resolved trials is undefined. More generally, [`two_contacts`](LeanBornRuleDerivation/Contacts.lean) gives no exclusive records for any deterministic readout that reverses its labels under arm exchange in this symmetric lab.
 
 The reverse update gives a useful restriction. Exact exchange symmetry of the full two-layer state at any finite time is equivalent to symmetry at the start. An initially asymmetric state can still give locally tied readings or lose its local imbalance to the environment. The theorem concerns the full infinite lattice.
 
-## Counting reset trials
+### Supporting corollary for separate reset trials
+
+[`no_universal_half`](LeanBornRuleDerivation/Trials.lean) applies Mathlib's infinite pigeonhole principle. Each trial starts afresh and the same readout can see only that trial's history.
 
 Allow arbitrary fixed preparation maps from a phase to both initial layers and an arbitrary deterministic binary readout of the whole free history. Even an asymmetric reset detector is covered. Among infinitely many distinct phases of the form (n + i)/(n − i), at least one answer occurs infinitely often. Restricting to those phases gives an infinite sequence with a constant record. Its observed fraction stays at zero or one. This is a counterexample to a guarantee for every sequence. It makes no claim about typical sequences or the sequence generated by any particular physical source.
 
@@ -91,6 +92,8 @@ python verify.py
 ```
 
 The verifier builds the library, audits all local compiled declarations for axioms beyond `propext`, `Classical.choice` and `Quot.sound`, and checks required dependencies. [C19Core](https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481) and [Pauli](https://github.com/gpartin/LeanPauliDerivation/tree/4d6ca526f85882fa2899958dbd1c8ad18bd9f071) are pinned by commit. See [audit tool notices](THIRD_PARTY_NOTICES.md).
+
+[Audit.lean](Audit.lean) also checks the eight statements from the [LeanPool submission](https://github.com/LeanPool/lean-pool/blob/fb60148da8353a094ea6c0f78b6ca5def49abaf7/LeanPool/C19Born/Submission.lean) against this repository's proofs. The source imports its pinned providers directly and builds independently of LeanPool.
 
 ## Open measurement problem
 
