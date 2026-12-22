@@ -1,6 +1,30 @@
 # LeanBornRuleDerivation
 
-**v0.2.0 · Deterministic spin detection in the V3.7 C19 model**
+**v0.3.0 · Exact spin weights and deterministic detector tests in V3.7**
+
+## What changes when the analyzer turns?
+
+Lean derives the two spin-½ Born weights for every relative angle θ in the positive-frequency rest sector. The plus fraction is **cos²(θ/2)** and the minus fraction is **sin²(θ/2)**. No random phase, probability law or fitted angle factor enters the proof.
+
+| Angle from the prepared spin | Plus weight | Minus weight |
+|---|---:|---:|
+| 0° | 1 | 0 |
+| 60° | 3/4 | 1/4 |
+| 90° | 1/2 | 1/2 |
+| 180° | 0 | 1 |
+
+The [benchmarks](LeanBornRuleDerivation/Angles.lean) use one fixed input, either eight-corner embedding, any azimuth and any positive periodic lattice size. The direction is an axis in the existing cubical spin readout. The lattice itself does not have to be rotated.
+
+### Where the square comes from
+
+1. [Polarization](LeanBornRuleDerivation/Polarization.lean) derives the unit spin direction of any nonzero pair of complex rest amplitudes. It also constructs an input for every specified direction, independently of the analyzer.
+2. [Rest](LeanBornRuleDerivation/Rest.lean) proves the opposite projection vanishes along that input's axis and recovers a sharp reading from the V3.7 normalization. This supplies the sharpness hypothesis of Pauli's existing `angular_share` theorem.
+3. [Angles](LeanBornRuleDerivation/Angles.lean) derives the half-angle formula. Both eight-corner copies, the local transverse projection fraction and the integrated positive-frequency readout agree. The normalized fractions are unchanged by common phase rotations of the input.
+4. [ActionWeights](LeanBornRuleDerivation/ActionWeights.lean) evaluates the same action-derived phase charge on the original input and each linearly projected component. For a rest amplitude v the charge is the positive rest frequency times the sum of squared component magnitudes. The common frequency cancels in the ratios. The two component charges add exactly to the original, including when one vanishes. This calculation uses the existing spin projections and selects phase charge as the quantity to compare. It does not establish a unique detector readout.
+
+**Scope.** These are weights of a spin decomposition. Identifying them with the probabilities of individual records is an additional physical claim. The theorem concerns the positive-frequency, zero-momentum readout with axial χ on a finite periodic lattice. It does not assume the same charge identity for arbitrary mixtures of frequency signs. The local lab calculation identifies the initial transverse polarization only. It does not identify a periodic rest mode with the full infinite-lattice detector history.
+
+## What happens in a detector?
 
 Does a sideways spin measurement give one definite result per trial and equal counts over many trials? We separated four questions in Lean.
 
@@ -11,7 +35,7 @@ Does a sideways spin measurement give one definite result per trial and equal co
 | Does retained memory break the tie? | No for this matched lab, even with two separate responses. Strict winners total zero on each side for any number of readings. | [two_contacts](LeanBornRuleDerivation/Contacts.lean) and [diagnostic](LeanBornRuleDerivation/Records.lean) |
 | Does varying the phase guarantee equal counts for a deterministic reset detector? | No. Even distinct phases can give the same answer on every trial. | [no_universal_half](LeanBornRuleDerivation/Trials.lean) |
 
-**The Born rule remains open.** Equal weights in a single field do not tell us which arm records an event or how often that arm wins. No probability measure, noise, threshold, collapse or tie breaker enters the evolution.
+**The step from weights to outcome probabilities remains open.** Equal weights in a single field do not tell us which arm records an event or how often that arm wins. No probability measure, noise, threshold, collapse or tie breaker enters the evolution.
 
 ## A single experiment
 

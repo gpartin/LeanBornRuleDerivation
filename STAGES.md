@@ -46,3 +46,27 @@ and a strict winner. Neither is a premise here.
    null record, even with history-dependent sampling. Count exclusive records
    per attempt. Check asymmetric prior states separately from symmetric ones.
    No trial probabilities, changes to the action or detector forcing.
+
+## v0.3.0 · Angular weights
+
+6. **Prepare the state before choosing the analyzer.** Keep V3.7 and the
+   exact Core and Pauli revisions above. At Born acc221df2d854f93725e71325f98fdb86421a860
+   the new task concerns weights alone. Use the Pauli positive-frequency
+   periodic sector at zero momentum, arbitrary nonzero transverse complex
+   pair, axial χ and ℏ = 1. Derive its unit polarization and sharp reading.
+   Construct a preparation for each axis, including both poles.
+7. **Derive and check the angular law.** Import Pauli angular_share,
+   measured_weight, exhaust_action, corner_share_eq and share_rephase.
+   Compare both corner copies and the action-normalized spin channels.
+   Recover the squared half-angle law and exact examples on one preparation.
+   Exclude mixed frequencies as required by LeanDirac.uniform_native_noether_is_not_arbitrary_dirac_density
+   at 3dea633b9ffa47e35a7635211b951ea493977ada. Keep the limits of
+   same_weight_decision and Memory.two_contacts intact. No detector records
+   or probabilities are hypotheses here.
+
+8. **Check the square using action charges.** Apply the same V3.7
+   actionCharge to the input and separately to its two linear components.
+   Use Pauli action_charge_eq and Dirac periodic_positive_native_packet_charge
+   at the pins above to derive their normalized relation to the projections.
+   Test additivity on those orthogonal components including zero channels.
+   This is a readout calculation. The field update contains no filter.

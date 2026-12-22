@@ -6,6 +6,14 @@ open Lean Elab Command C19Born
 #check C19Born.Memory.symmetry_iff
 #print axioms C19Born.Memory.two_contacts
 #print axioms C19Born.Memory.diagnostic
+#check LeanDirac.periodic_positive_native_packet_charge
+#check C19Born.Angles.all_axes
+#check C19Born.Angles.central
+#check C19Born.Angles.benchmarks
+#check C19Born.Angles.weights_from_action
+#print axioms C19Born.Angles.all_axes
+#print axioms C19Born.Angles.weights_from_action
+#print axioms C19Born.Angles.benchmarks
 #check joint_detector
 #check no_universal_half
 #check preparations
@@ -37,6 +45,15 @@ run_cmd do
         ``response, ``free, ``unique_run, ``LeanEinstein.v37_site_slope]),
       (``C19Born.Memory.diagnostic, [``C19Born.Memory.symmetry_iff,
         ``C19Born.Memory.backwards, ``C19Born.Memory.stronger_labels, ``C19Born.Memory.silent]),
+      (``C19Born.Angles.weights_from_action, [``C19Born.Angles.charge_at_rest,
+        ``C19Born.Angles.half_angle, ``C19Born.Angles.axis_aligned, ``C19Born.Angles.axis_unit_of_input,
+        ``C19Pauli.angular_share, ``C19Pauli.exhaust_action, ``C19Pauli.action_charge_eq,
+        ``C19Pauli.Action.action_odd, ``LeanEinstein.V37Substrate.action,
+        ``LeanDirac.periodic_positive_native_packet_charge, ``C19Pauli.corner_share_eq]),
+      (``C19Born.Angles.all_axes, [``C19Born.Angles.realize, ``C19Pauli.share_rephase,
+        ``C19Pauli.measured_weight, ``C19Born.Angles.aligned_share]),
+      (``C19Born.Angles.benchmarks, [``C19Born.Angles.original, ``C19Born.Angles.aligned_share]),
+      (``C19Born.Angles.central, [``C19Born.source, ``C19Born.Angles.agreement]),
       (``preparations, [``C19Pauli.Contact.reference_spin]),
       (``no_universal_half, [``free, ``distinct_inputs, ``Finite.exists_infinite_fiber, ``no_half])] do
     let mut todo := [root]
