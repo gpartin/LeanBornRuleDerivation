@@ -1,0 +1,27 @@
+# Born rule research v0.1.0
+
+Use Lean 4.36.0 and C19Core 256162ba4119650411258c4776638458ad21a481
+unchanged. Test the V3.7 action in complex triples on the infinite cubic
+lattice with six faces weighted 2 and twelve edges weighted 1, χ₀ = 19,
+B = 1, and ℏ = 1. Use both input layers and arbitrary real step h, with
+h > 0 for physical use. No finite-box boundary, random seed, or tolerance.
+
+1. **Existence and uniqueness.** Import LeanEinstein.v37_site_slope,
+   spring_empty_force_pair, Stage1.incident_is_native and Stage1.FreelyEvolves.
+   Recover the complete one-step map on both complex triples by duality
+   against arbitrary test directions. Compare any two histories with the
+   same two starting layers. Dent.native_step in the separate dark matter
+   work covers a restricted subspace. Do not impose that restriction.
+2. **One apparatus.** Import LeanPauliDerivation
+   4d6ca526f85882fa2899958dbd1c8ad18bd9f071. Its Contact.reference_spin and
+   Receiver.first_response identify two side preparations and the scope of
+   the first update. Contact.common_input compares separate preparations.
+   Put opposite references on two sites in one history. Test arm exchange
+   under spatial inversion and a component sign flip, for both fields and
+   all updates. Require exclusive, persistent records for a single outcome.
+3. **Counts.** Pauli's Contact.paired_counts assumes a paired population
+   and no ties. Test whether any reproducible binary readout on full histories
+   forces equal frequencies without either assumption. Include repeated
+   initial states and preserve the difference between channel weights and
+   records. The Dirac pointwise density counterexample precludes substituting
+   integrated weights for a local detection.
