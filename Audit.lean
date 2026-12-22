@@ -2,6 +2,10 @@ import LeanBornRuleDerivation
 
 open Lean Elab Command C19Born
 
+#check C19Born.Memory.two_contacts
+#check C19Born.Memory.symmetry_iff
+#print axioms C19Born.Memory.two_contacts
+#print axioms C19Born.Memory.diagnostic
 #check joint_detector
 #check no_universal_half
 #check preparations
@@ -27,6 +31,12 @@ run_cmd do
       ``LeanEinstein.Stage1.incident_is_native, ``gradient, ``unique_step, ``mirror_next,
       ``response, ``all_times, ``exchange, ``no_exclusive_record, ``C19Pauli.filter2,
       ``C19Pauli.Receiver.side_power]),
+      (``C19Born.Memory.two_contacts, [``C19Born.Memory.retained_counts,
+        ``C19Born.Memory.retained, ``C19Born.Memory.persistent, ``C19Born.Memory.swap_next,
+        ``C19Born.Memory.lag, ``C19Born.Memory.live, ``C19Born.Memory.edge_response,
+        ``response, ``free, ``unique_run, ``LeanEinstein.v37_site_slope]),
+      (``C19Born.Memory.diagnostic, [``C19Born.Memory.symmetry_iff,
+        ``C19Born.Memory.backwards, ``C19Born.Memory.stronger_labels, ``C19Born.Memory.silent]),
       (``preparations, [``C19Pauli.Contact.reference_spin]),
       (``no_universal_half, [``free, ``distinct_inputs, ``Finite.exists_infinite_fiber, ``no_half])] do
     let mut todo := [root]

@@ -1,5 +1,5 @@
-import LeanBornRuleDerivation.Arrival
-import LeanBornRuleDerivation.Trials
+import LeanBornRuleDerivation.Contacts
+import LeanBornRuleDerivation.Records
 
 noncomputable section
 namespace C19Born

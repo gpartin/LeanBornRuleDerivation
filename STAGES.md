@@ -25,3 +25,24 @@ h > 0 for physical use. No finite-box boundary, random seed, or tolerance.
    initial states and preserve the difference between channel weights and
    records. The Dirac pointwise density counterexample precludes substituting
    integrated weights for a local detection.
+
+## v0.2.0 · Continuing detector memory
+
+Use the same pinned providers, coefficients, units and lattice as above. At
+Born revision 5231264b102f002156e7f89bbd4efee2e8025807 reuse free, unique_run,
+response and the Pauli strength from the first three stages. Generalize
+mirror_run to reflection in the plane between the arms so the source can
+lie on just one side along the beam. The previous joint_detector has one
+central input. no_universal_half uses resets and cannot establish counts
+on a continuing history. Pauli Contact.paired_counts requires a pairing
+and a strict winner. Neither is a premise here.
+
+4. **Retained memory.** Prove equal records under reflection throughout one
+   free history, including arbitrary streams prepared on the central plane.
+   Separate two signals in the initial data. Compare each with its removal
+   at the same time in an otherwise identical history. Prove actual arrival
+   at distinct updates with live χ. Keep both layers for any later readout.
+5. **Outcomes and counts.** Test any arm-exchanging decision with a possible
+   null record, even with history-dependent sampling. Count exclusive records
+   per attempt. Check asymmetric prior states separately from symmetric ones.
+   No trial probabilities, changes to the action or detector forcing.
