@@ -1,4 +1,4 @@
-import LeanBornRuleDerivation.Memory
+import LeanBornRuleDerivation.Contacts
 
 /-! An exact test of the role of both layers in any arm preference. -/
 noncomputable section
@@ -55,6 +55,29 @@ theorem diagnostic {h : ℝ} {f : ℕ → Field} (hf : FreelyEvolves h f)
   obtain ⟨hp,hq⟩ := (symmetry_iff hf k).mp ⟨h₁,h₂⟩
   have c := (retained_counts hf hp hq (stronger_labels sample)).2.2.2
   exact ⟨c true N, c false N⟩
+
+open Filter
+
+/-- Equal central weights and two distinguishable arrivals coexist with
+zero strict wins at every sampling schedule in this symmetric preparation. -/
+theorem equal_weights_no_wins (a d : ℝ) (b c z w t : ℂ) (hw : w ≠ 0) (ht : t ≠ 0)
+    (sample : ℕ → ℕ) :
+    ∀ᶠ h : ℝ in nhds 0, h ≠ 0 →
+      let p := lab a b z
+      let q := lab d c w
+      let f := run h (mark p t) q
+      FreelyEvolves h f ∧
+      (∀ r : ℝ, r ^ 2 = 1 → strength (f 1) 0 r = Complex.normSq w / 2) ∧
+      0 < Complex.normSq w / 2 ∧
+      (f 2).psi arm 0 ≠ (run h (mark p t) (lab d c 0) 2).psi arm 0 ∧
+      (f 3).psi arm 0 ≠ (run h p q 3).psi arm 0 ∧
+      (∀ n, stronger sample f n = none) ∧
+      ∀ side N, counts (stronger sample) f side N = 0 := by
+  refine (two_contacts a d b c z w t hw ht (stronger_labels sample)).mono ?_
+  intro h rule hh p q f
+  obtain ⟨hf, first, _, _, second, _, _, silentAt, zero⟩ := rule hh
+  exact ⟨hf, central_halves d c w, half_pos (Complex.normSq_pos.mpr hw), first, second,
+    silentAt, zero⟩
 
 end Memory
 end C19Born
