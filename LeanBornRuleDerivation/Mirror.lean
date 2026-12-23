@@ -36,20 +36,15 @@ theorem adj_flip (c w : C3) : adj (flipV c) (flipW w) = flipV (adj c w) := by
 theorem reverse_sum (f : CubicSite → ℂ) (x : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun y => f (-y)) x =
     scalarC19Laplacian infiniteGeometry f (-x) := by
-  have inv (n : C19Neighbor) : c19Reverse (c19Reverse n) = n := by fin_cases n <;> rfl
-  have hw (n : C19Neighbor) : c19Weight (c19Reverse n) = c19Weight n := by fin_cases n <;> rfl
-  have site (n : C19Neighbor) :
-      -(infiniteGeometry.neighbor x n) = infiniteGeometry.neighbor (-x) (c19Reverse n) := by
-    funext j
-    simp [infiniteGeometry, c19_reverse_coord, neg_add_rev, add_comm]
-  unfold scalarC19Laplacian
-  apply Finset.sum_bij (fun n _ => c19Reverse n)
-  · exact fun _ _ => Finset.mem_univ _
-  · intro a _ b _ eq
-    simpa only [inv] using congrArg c19Reverse eq
-  · exact fun n _ => ⟨c19Reverse n, Finset.mem_univ _, inv n⟩
-  · intro n _
-    simp only [hw, site]
+  let permutation : Equiv.Perm C19Neighbor :=
+    ⟨c19Reverse, c19Reverse, LeanDirac.c19_reverse_involutive,
+      LeanDirac.c19_reverse_involutive⟩
+  refine scalarC19Laplacian_equivariant infiniteGeometry (fun y => -y) permutation
+    LeanDirac.c19_reverse_weight ?_ f x
+  intro y n
+  change -(infiniteGeometry.neighbor y n) = infiniteGeometry.neighbor (-y) (c19Reverse n)
+  funext j
+  simp [infiniteGeometry, c19_reverse_coord, neg_add_rev, add_comm]
 
 theorem neg_sum (f : CubicSite → ℂ) (x : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun y => -f y) x =
@@ -65,8 +60,8 @@ theorem mirror_area (q : Field) (x : CubicSite) :
     areaLap (mirror q) x = flipW (areaLap q (-x)) := by
   funext j
   by_cases e : j = 1 <;>
-    simp only [areaLap, lap, mirror, wedge_flip, flipW, e, ite_true, ite_false,
-      neg_sum]
+    simp only [areaLap, InfiniteDynamics.W, lap, mirror, wedge_flip, flipW, e, ite_true,
+      ite_false, neg_sum]
   · exact reverse_sum (fun y => wedge (q.chi y) (q.psi y) 1) x
   · exact congrArg Neg.neg (reverse_sum (fun y => wedge (q.chi y) (q.psi y) j) x)
 
@@ -92,13 +87,13 @@ theorem mirror_gradP (q : Field) (x : CubicSite) :
     gradP (mirror q) x = flipV (gradP q (-x)) := by
   unfold gradP
   rw [mirror_area]
-  simp only [mirror, density_flip, adj_flip, scaleV, addV]
+  simp only [InfiniteDynamics.matterGradient, mirror, density_flip, adj_flip, scaleV, addV]
 
 theorem mirror_gradC (q : Field) (x : CubicSite) :
     gradC (mirror q) x = flipV (gradC q (-x)) := by
   unfold gradC
   rw [mirror_area, mirror_spring]
-  simp only [mirror, density_flip, adj_flip, scaleV, addV]
+  simp only [InfiniteDynamics.regulatorGradient, mirror, density_flip, adj_flip, scaleV, addV]
 
 theorem mirror_next (h : ℝ) (p q : Field) :
     next h (mirror p) (mirror q) = mirror (next h p q) := by
@@ -113,10 +108,13 @@ theorem mirror_next (h : ℝ) (p q : Field) :
 
 theorem mirror_run (h : ℝ) (p q : Field) (n : ℕ) :
     run h (mirror p) (mirror q) n = mirror (run h p q n) := by
+  change InfiniteDynamics.evolve h (mirror p) (mirror q) n =
+    mirror (InfiniteDynamics.evolve h p q n)
   induction n using Nat.twoStepInduction with
-  | zero => simp only [run]
-  | one => simp only [run]
-  | more n i j => rw [run, i, j, mirror_next, ← run.eq_3]
+  | zero => rfl
+  | one => rfl
+  | more n i j => rw [InfiniteDynamics.evolve.eq_3, i, j, mirror_next,
+      ← InfiniteDynamics.evolve.eq_3]
 
 /-- Two symmetric starting layers suffice, regardless of how long the
 apparatus is allowed to evolve or the strength of the feedback. -/

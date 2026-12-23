@@ -38,7 +38,7 @@ private theorem faces : ∀ n : C19Neighbor, n.val < 6 →
 private theorem lap_face (v : UniformCell2) (n : C19Neighbor) (hn : n.val < 6) (j : Fin 3) :
     areaLap (pulse v) (tip n) j = -2 * wedge Receiver.axial (Action.lift2 v) j := by
   have he := faces n hn
-  unfold areaLap lap scalarC19Laplacian
+  unfold areaLap InfiniteDynamics.W lap scalarC19Laplacian
   rw [Finset.sum_eq_single (c19Reverse n)]
   · dsimp only
     rw [(near n hn _).mpr rfl]
@@ -49,17 +49,18 @@ private theorem lap_face (v : UniformCell2) (n : C19Neighbor) (hn : n.val < 6) (
 
 theorem response (h : ℝ) (p : Field) (v : UniformCell2) (n : C19Neighbor) (hn : n.val < 6) :
     Receiver.transverse ((run h p (pulse v) 2).psi (tip n)) =
-      fun j => ((4*h^2 : ℝ) : ℂ) * v j - Receiver.transverse (p.psi (tip n)) j := by
+      fun j => ((4 * h ^ 2 : ℝ) : ℂ) * v j - Receiver.transverse (p.psi (tip n)) j := by
   funext j
   change Receiver.transverse ((next h p (pulse v)).psi (tip n)) j = _
   have he := (faces n hn).1
   fin_cases j <;>
-    simp only [Receiver.transverse, next, advance, gradP, c3Add, c3ScaleReal, adj,
+    simp only [Receiver.transverse, next, advance, gradP,
+      c3Add, c3ScaleReal, adj,
       lap_face v n hn] <;>
     norm_num [pulse, he, Receiver.axial, wedge, Action.lift2, map_ofNat] <;> ring
 
 /-- Only transverse intensities are read. -/
-def power (p : Field) (n : C19Neighbor) := size (Receiver.transverse (p.psi (tip n)))
+def power (p : Field) (n : C19Neighbor) := uniformCell2Density (Receiver.transverse (p.psi (tip n)))
 
 /-- Recover the in-phase or quadrature interference term. -/
 def signal (p f : Field) (n : C19Neighbor) := (power f 4 + power p n - power f n)/2

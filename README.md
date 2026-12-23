@@ -108,3 +108,8 @@ The verifier builds the library, audits all local compiled declarations for axio
 **Root cause** — Exact exchange symmetry survives every free update. Separately, a binary partition alone places no restriction on which phases the source visits.
 
 **Corrective action** — Use a physically motivated, independently prepared asymmetric detector state. Derive whether its imbalance changes sign or persists across contacts and whether it produces stable exclusive records. Bound the counts on that same trajectory without assigning a sign distribution. For the general Born rule the result would also have to track unequal weights.
+
+
+## Reviewed LeanPool shared evolution
+
+The unrestricted native two-field time step and its uniqueness proof now import C19Core.Extensions.InfiniteDynamics, using the reviewed consolidation from [LeanPool #1497](https://github.com/LeanPool/lean-pool/pull/1497). Existing physical claims and the original named readout interfaces remain unchanged.

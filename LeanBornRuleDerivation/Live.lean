@@ -20,8 +20,8 @@ private theorem constant_lap (c : C3) (x : CubicSite) :
   simp [lap, scalarC19Laplacian]
 
 theorem closes (h : ℝ) (v : UniformCell2) (a b : ℂ) (c d : C3) :
-    ∃ (k : ℝ) (e : C3), next h (flat v a c) (flat v b d) = flat v (k*b-a) e := by
-  let k := 2-h^2*(density d + density ((flat v b d).psi 0))
+    ∃ (k : ℝ) (e : C3), next h (flat v a c) (flat v b d) = flat v (k * b - a) e := by
+  let k := 2 - h ^ 2 * (density d + density ((flat v b d).psi 0))
   have ha (x) : areaLap (flat v b d) x = 0 := constant_lap _ _
   have hc (x) : lap (flat v b d).chi x = 0 := constant_lap _ _
   refine ⟨k, (next h (flat v a c) (flat v b d)).chi 0, ?_⟩
@@ -29,7 +29,8 @@ theorem closes (h : ℝ) (v : UniformCell2) (a b : ℂ) (c d : C3) :
   constructor
   · funext x j
     simp only [gradP, ha]
-    fin_cases j <;> simp [advance, k, flat, adj, c3Add, c3ScaleReal, Action.lift2] <;> ring
+    fin_cases j <;> simp [advance, k, flat, adj,
+      c3Add, c3ScaleReal, Action.lift2] <;> ring
   · funext x
     change advance h _ _ (gradC (flat v b d) x) =
       advance h c d (gradC (flat v b d) 0)
@@ -90,27 +91,26 @@ theorem all_steps {h : ℝ} (hh : 0 < h) {v : UniformCell2} (hv : v ≠ 0)
     {a b : ℂ} (ht : 0 < turn a b) (c d : C3) :
     let f := run h (flat v a c) (flat v b d)
     FreelyEvolves h f ∧ ∀ n : ℕ,
-      charge h (read (f n)) (read (f (n+1))) = turn a b / h * uniformCell2Density v ∧
-      0 < charge h (read (f n)) (read (f (n+1))) ∧
+      charge h (read (f n)) (read (f (n + 1))) = turn a b / h * uniformCell2Density v ∧
+      0 < charge h (read (f n)) (read (f (n + 1))) ∧
       ∀ u : Direction, u.dot u = 1 →
-        fraction h (f n) (f (n+1)) u 1 = Real.cos (angle (axis v) u / 2)^2 ∧
-        fraction h (f n) (f (n+1)) u (-1) = Real.sin (angle (axis v) u / 2)^2 := by
+        fraction h (f n) (f (n + 1)) u 1 = Real.cos (angle (axis v) u / 2) ^ 2 ∧
+        fraction h (f n) (f (n + 1)) u (-1) = Real.sin (angle (axis v) u / 2) ^ 2 := by
   intro f
   refine ⟨free _ _ _, ?_⟩
   intro n
-  obtain ⟨s,t,e,g,hp,hq,he⟩ := orbit h v a b c d n
-  have hd : 0 < uniformCell2Density v := by
-    simpa [uniformCell2Density, size, Fin.sum_univ_succ] using size_pos hv
+  obtain ⟨s, t, e, g, hp, hq, he⟩ := orbit h v a b c d n
+  have hd := size_pos hv
   have hw := div_pos ht hh
   dsimp only [f]
-  rw [hp,hq,read_flat,read_flat,scaled,he]
-  refine ⟨rfl,mul_pos hw hd,?_⟩
+  rw [hp, hq, read_flat, read_flat, scaled, he]
+  refine ⟨rfl, mul_pos hw hd, ?_⟩
   intro u hu
   have eq (r : ℝ) : fraction h (flat v s e) (flat v t g) u r = share (rest 1 v) u r := by
-    rw [fraction,read_flat,read_flat,filter_scale,filter_scale,scaled,scaled,he,
+    rw [fraction, read_flat, read_flat, filter_scale, filter_scale, scaled, scaled, he,
       mul_div_mul_left _ _ hw.ne']
     exact (agreement 1 hv u r false).2
-  rw [eq,eq]
+  rw [eq, eq]
   exact half_angle 1 v hv u hu
 
 end C19Born.Live

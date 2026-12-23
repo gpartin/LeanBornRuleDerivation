@@ -93,7 +93,7 @@ theorem all_times (h a d : ℝ) (b c z w : ℂ) :
   intro f
   have hf : FreelyEvolves h f := free _ _ _
   refine ⟨hf, fun n => ?_⟩
-  have e := no_breaking hf (by simp only [f, run, lab_fixed]) (by simp only [f, run, lab_fixed]) n
+  have e := no_breaking hf (by simp only [f, InfiniteDynamics.run, InfiniteDynamics.evolve, lab_fixed]) (by simp only [f, InfiniteDynamics.run, InfiniteDynamics.evolve, lab_fixed]) n
   have t := exchange (f n) arm 1
   rw [e] at t
   have p := congrArg (fun q : Field => density (q.psi arm)) e

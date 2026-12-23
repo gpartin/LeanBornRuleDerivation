@@ -70,7 +70,7 @@ private theorem edge (q : Field) (t : ℂ) (j : Fin 3) :
     areaLap (mark q t) arm j - areaLap q arm j =
     wedge (q.chi beam) (q.psi beam) j - wedge (q.chi beam) ((mark q t).psi beam) j := by
   have near : ∀ n : C19Neighbor, infiniteGeometry.neighbor arm n = beam ↔ n = 7 := by decide
-  unfold areaLap lap scalarC19Laplacian
+  unfold areaLap InfiniteDynamics.W lap scalarC19Laplacian
   rw [← Finset.sum_sub_distrib, Finset.sum_eq_single (7 : C19Neighbor)]
   · dsimp only
     rw [(near 7).mpr rfl, off_arm]
@@ -82,7 +82,7 @@ private theorem edge (q : Field) (t : ℂ) (j : Fin 3) :
     have e : (mark q t).psi (infiniteGeometry.neighbor arm n) =
         q.psi (infiniteGeometry.neighbor arm n) := by
       funext k
-      simp [mark,near,hn]
+      simp [mark, near, hn]
     dsimp only
     rw [off_arm, e]
     exact sub_self _
@@ -90,7 +90,7 @@ private theorem edge (q : Field) (t : ℂ) (j : Fin 3) :
 
 theorem edge_response (h : ℝ) (p q : Field) (t : ℂ) (hs : swap q = q) :
     (next h p (mark q t)).psi arm 0 - (next h p q).psi arm 0 =
-       (h:ℂ)^2 * (2/19^2) * conj (q.chi arm 2) * q.chi beam 2 * t := by
+       (h : ℂ) ^ 2 * (2 / 19 ^ 2) * conj (q.chi arm 2) * q.chi beam 2 * t := by
   have c : q.chi beam 1 = 0 := by
     have e := congrArg (fun s : Field => s.chi beam 1) hs
     change -q.chi (roll (-beam)) 1 = q.chi beam 1 at e
@@ -98,17 +98,18 @@ theorem edge_response (h : ℝ) (p q : Field) (t : ℂ) (hs : swap q = q) :
     exact neg_eq_self.mp e
   have a := edge q t 0
   have b := edge q t 1
-  simp only [wedge,c,zero_mul,sub_zero] at a b
+  simp only [wedge, c, zero_mul, sub_zero] at a b
   have d : areaLap (mark q t) arm 0 = areaLap q arm 0 := by
     apply sub_eq_zero.mp
     rw [a]
     simp [mark]
-  have k : areaLap (mark q t) arm 1 = q.chi beam 2*t + areaLap q arm 1 := by
+  have k : areaLap (mark q t) arm 1 = q.chi beam 2 * t + areaLap q arm 1 := by
     apply sub_eq_iff_eq_add.mp
     rw [b]
     simp [mark]
     ring
-  simp only [next, advance, gradP, c3Add, c3ScaleReal, off_arm, d, k, adj,
+  simp only [next, advance, gradP, InfiniteDynamics.matterGradient, c3Add,
+    c3ScaleReal, off_arm, d, k, adj,
     show (mark q t).chi = q.chi from rfl]
   push_cast
   ring

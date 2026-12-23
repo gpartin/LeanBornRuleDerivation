@@ -107,3 +107,8 @@ counterexamples from Dirac 3dea633b9ffa47e35a7635211b951ea493977ada.
     with possibly different values) from the prescribed probe and the
     exchange-symmetric detector. Retain the reset counterexample as a
     corollary of the infinite pigeonhole principle.
+
+
+## Reviewed dependency update
+
+The historical revisions above document the starting derivation. The current Lake lock uses the merged shared dynamics in C19Core and the reviewed Pauli directional proof library. The underlying V3.7 action and all stated premises are unchanged.

@@ -38,12 +38,8 @@ theorem forced {u : Direction} {v p m : UniformCell2} (h : Split u v p m) :
 
 private theorem square (u : Direction) (hu : u.dot u = 1) (v : UniformCell2) (j : Fin 2) :
     block u (block u v) j = v j / 4 := by
-  have e : block u (block u v) j = (u.dot u : ℂ) / 4 * v j := by
-    fin_cases j <;> apply Complex.ext <;>
-      simp [block, Direction.dot, Complex.mul_re, Complex.mul_im] <;> ring
-  rw [e,hu]
-  push_cast
-  ring
+  rw [block_product]
+  fin_cases j <;> simp [block, Direction.cross, hu, mul_comm] <;> ring
 
 theorem unique_split (u : Direction) (hu : u.dot u = 1) (v p m : UniformCell2) :
     Split u v p m ↔ p = filter2 u 1 v ∧ m = filter2 u (-1) v := by

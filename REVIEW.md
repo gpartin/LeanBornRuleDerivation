@@ -33,3 +33,6 @@ Use `python -X utf8 verify.py` with the pinned providers. The audit checks every
 **Root cause** — The analyzer reconstructs two continuous quantities. The dynamics preserve exchange symmetry in the matched case and the reset hypotheses impose no sampling constraint.
 
 **Corrective action** — If pursuing counts, specify an independently justified physical source and detector history, prove exclusivity and persistence, then derive empirical frequencies from that same history. Preserve the symmetry and reset counterexamples.
+
+
+The LeanPool review retains the seven headline declarations; no_universal_half is preserved as a supporting result derived from the infinite pigeonhole principle, rather than presented as an eighth independent discovery. The entire native proof and its scope remain in the library.
