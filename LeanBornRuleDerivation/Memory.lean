@@ -21,21 +21,15 @@ theorem roll_sum (f : CubicSite → ℂ) (x : CubicSite) :
     scalarC19Laplacian infiniteGeometry (fun y => f (roll y)) x =
     scalarC19Laplacian infiniteGeometry f (roll x) := by
   have inv : ∀ n, dir (dir n) = n := by decide
+  let permutation : Equiv.Perm C19Neighbor := ⟨dir, dir, inv, inv⟩
   have hw (n : C19Neighbor) : c19Weight (dir n) = c19Weight n := by fin_cases n <;> rfl
   have hc : ∀ (j : Fin 3) (n : C19Neighbor),
       c19Coord j (dir n) = if j = 0 then c19Coord j n else -c19Coord j n := by decide
-  have site (n : C19Neighbor) :
-      roll (infiniteGeometry.neighbor x n) = infiniteGeometry.neighbor (roll x) (dir n) := by
-    funext j
-    by_cases e : j = 0 <;> simp [roll, infiniteGeometry, hc, e, add_comm]
-  unfold scalarC19Laplacian
-  apply Finset.sum_bij (fun n _ => dir n)
-  · exact fun _ _ => Finset.mem_univ _
-  · intro a _ b _ eq
-    simpa only [inv] using congrArg dir eq
-  · exact fun n _ => ⟨dir n, Finset.mem_univ _, inv n⟩
-  · intro n _
-    simp only [hw, site]
+  refine scalarC19Laplacian_equivariant infiniteGeometry roll permutation hw ?_ f x
+  intro y n
+  change roll (infiniteGeometry.neighbor y n) = infiniteGeometry.neighbor (roll y) (dir n)
+  funext j
+  by_cases e : j = 0 <;> simp [roll, infiniteGeometry, hc, e, add_comm]
 
 def rotate (q : Field) : Field := ⟨q.psi ∘ roll, q.chi ∘ roll⟩
 def swap (q : Field) : Field := mirror (rotate q)

@@ -11,10 +11,11 @@ open Complex (I)
 def Aligned (a : Direction) (v : UniformCell2) : Prop :=
   ∀ j, block a v j = v j / 2
 
-def size (v : UniformCell2) := Complex.normSq (v 0) + Complex.normSq (v 1)
+abbrev size := uniformCell2Density
 
-theorem size_pos {v : UniformCell2} (hv : v ≠ 0) : 0 < size v := by
-  obtain ⟨j,hj⟩ := Function.ne_iff.mp hv
+theorem size_pos {v : UniformCell2} (hv : v ≠ 0) : 0 < uniformCell2Density v := by
+  rw [uniformCell2Density, Fin.sum_univ_two]
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hv
   have h : 0 < Complex.normSq (v j) := Complex.normSq_pos.mpr hj
   fin_cases j
   · exact add_pos_of_pos_of_nonneg h (Complex.normSq_nonneg _)
@@ -22,16 +23,16 @@ theorem size_pos {v : UniformCell2} (hv : v ≠ 0) : 0 < size v := by
 
 /-- The first generator has diagonal entries -1/2,+1/2. -/
 def axis (v : UniformCell2) : Direction :=
-  ⟨(Complex.normSq (v 1) - Complex.normSq (v 0)) / size v,
-    2 * ((v 0).re * (v 1).im - (v 0).im * (v 1).re) / size v,
-    2 * ((v 0).re * (v 1).re + (v 0).im * (v 1).im) / size v⟩
+  ⟨(Complex.normSq (v 1) - Complex.normSq (v 0)) / uniformCell2Density v,
+    2 * ((v 0).re * (v 1).im - (v 0).im * (v 1).re) / uniformCell2Density v,
+    2 * ((v 0).re * (v 1).re + (v 0).im * (v 1).im) / uniformCell2Density v⟩
 
 theorem axis_unit_of_input {v : UniformCell2} (hv : v ≠ 0) :
     (axis v).dot (axis v) = 1 := by
   have hn := (size_pos hv).ne'
   unfold Direction.dot axis
   field_simp
-  simp only [size, Complex.normSq_apply]
+  simp only [uniformCell2Density, Fin.sum_univ_two, Complex.normSq_apply]
   ring
 
 theorem axis_aligned {v : UniformCell2} (hv : v ≠ 0) : Aligned (axis v) v := by
@@ -39,7 +40,7 @@ theorem axis_aligned {v : UniformCell2} (hv : v ≠ 0) : Aligned (axis v) v := b
   intro j
   fin_cases j <;> apply Complex.ext <;>
     simp [block, axis, Complex.mul_re, Complex.mul_im] <;> field_simp <;>
-    simp only [size, Complex.normSq_apply] <;> ring
+    simp only [uniformCell2Density, Fin.sum_univ_two, Complex.normSq_apply] <;> ring
 
 /-- The two charts cover the entire sphere, including the exceptional pole.
 The analyzer is absent from the construction. -/
