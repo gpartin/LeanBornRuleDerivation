@@ -113,3 +113,11 @@ The verifier builds the library, audits all local compiled declarations for axio
 ## Reviewed LeanPool shared evolution
 
 The unrestricted native two-field time step and its uniqueness proof now import C19Core.Extensions.InfiniteDynamics, using the reviewed consolidation from [LeanPool #1497](https://github.com/LeanPool/lean-pool/pull/1497). Existing physical claims and the original named readout interfaces remain unchanged.
+
+## Research manuscript
+
+Greg Partin (2026), **Exact C19 Spin Fractions from Phase Charge and Face Intensity, with Limits on Deterministic Detector Counts**.
+[Read the paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex) ·
+[Paper citation and license](paper/README.md).
+Published preprint: [DOI 10.5281/zenodo.25642139](https://doi.org/10.5281/zenodo.25642139).
+The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
