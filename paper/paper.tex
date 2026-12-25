@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Exact C19 Spin Fractions from Phase Charge and Face Intensity, with Limits on Deterministic Detector Counts}
+\author{Greg Partin\\Emergent Physics Lab\\\href{https://orcid.org/0009-0004-0327-6528}{ORCID: 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+The squared half-angle spin fractions of a nonzero cubical rest preparation are derived from the positive-frequency phase charge of the declared lattice action, extended to a uniform nonlinear history with conserved signed charge, and independently recovered from one-step interferometric face intensities. Exact agreement of the three analog readouts is proved in Lean. A separate exchange-symmetric freely evolving detector construction, including two distinct nonzero arrivals and uninterrupted two-layer memory, demonstrates the limitation: equal positive input weights need not produce exclusive events. The result establishes spin weights, not Born frequencies of individual detector records.
+\end{abstract}
+\section{Declared model}
+Let $\Psi_i,\chi_i\in\C^3$ on the cubic lattice $\Z^3$, with $\rho_\Psi=\norm{\Psi_i}^2$, $\rho_\chi=\norm{\chi_i}^2$, and $W_i=\chi_i\times\Psi_i$. The C19 neighborhood consists of the six unit face offsets of weight 2 and twelve edge offsets (exactly two nonzero entries, each $\pm1$) of weight 1. The center is not a bond. In lattice units the V3.7 substrate fixes $\chi_0=19$, $\kappa=19$, and $\chi$ kinetic weight $B=1$. On a finite periodic lattice its native action has kinetic energy $\tfrac12\sum_i(\norm{\dot\Psi_i}^2+\norm{\dot\chi_i}^2)$ and potential
+\begin{align}
+U={}&\sum_i\left[\frac{(\rho_\chi-361)^6}{4\,19^8}
++\frac{\rho_\chi\rho_\Psi}{2}+\frac{\rho_\Psi^2}{4}\right]\\
+&+\sum_{i,d}w_d\left[\frac{\norm{W_i-W_{i+d}}^2}{2\cdot361}
++\frac{\norm{\chi_i-\chi_{i+d}}^2}{2}\right]. \nonumber
+\end{align}
+Both bond directions are counted. Define
+$G_i=\sum_d w_d(W_i-W_{i+d})$ and $H_i=\sum_d w_d(\chi_i-\chi_{i+d})$. The force equations, expressed with componentwise complex conjugation denoted by an overbar, are
+\begin{align}
+\ddot{\Psi}_i&=-(\rho_\Psi+\rho_\chi)\Psi_i-\frac{2}{361}G_i\times\overline{\chi_i},\\
+\ddot{\chi}_i&=-\left(\rho_\Psi+\frac{3(\rho_\chi-361)^5}{19^8}\right)\chi_i
+-\frac{2}{361}\overline{\Psi_i}\times G_i-2H_i.
+\end{align}
+For the discrete time theorem, the left sides are replaced by the centered difference $(q_{n+1}-2q_n+q_{n-1})/h^2$ in the respective field; all right sides are evaluated at the current layer. On the infinite lattice the equations are obtained from local incident variations, not from an assumed convergent sum of background energies. These definitions are fixed inputs of the formalization, not independently established physical laws. No SI calibration is made; the readouts use normalized model units.
+
+\section{Preparation and unique spin decomposition}
+In the free positive-frequency mass-19 rest sector, choose a nonzero transverse complex pair $v$ before choosing the analyzer. The Pauli algebra of the cubical Dirac readout is $S_u=\frac12 u\cdot\sigma$ in a suitable orthonormal representation, with $\sigma$ the normalized Pauli generators. Define the preparation direction $a$ by
+$a_j=\langle v,2S_jv\rangle/\norm{v}^2$. Direct two-component expansion gives $|a|=1$ and $S_av=v/2$. Every unit direction can be realized by a nonzero pair, including the poles. For unit analyzer $u$, the two eigencomponents are uniquely fixed by reconstruction and the distinct half-spin eigenvalues:
+\[
+v_\pm=\Pi_{u,\pm}v,\quad \Pi_{u,\pm}=(I_{\rm op}\pm2S_u)/2.
+\]
+This uniqueness concerns the specified spin operator rather than proving that every laboratory instrument implements it. With $\theta=\arccos(a\cdot u)$, orthogonal projection and the algebra imply
+\[
+\frac{\norm{v_+}^2}{\norm v^2}
+=\frac{1+\cos\theta}{2}=\cos^2(\theta/2),\qquad
+\frac{\norm{v_-}^2}{\norm v^2}=\sin^2(\theta/2).
+\]
+The common integrated action phase charge in a periodic free rest state is a positive rest-frequency factor times its squared norm. Applying that same pairing separately to each projected component yields additive charges summing to the nonzero original, including zero channels. Thus the charge fractions agree with both corner embeddings and the local normalized projections. These are not probabilities by definition.
+
+\section{Uniform nonlinear two-field evolution}
+Take the first two layers spatially constant across the entire infinite lattice; the two $\chi$ triples may differ between layers. Choose the transverse matter fields as $av$ and $bv$ for complex scalars $a,b$ (here $a,b$ denote scalars, not the preparation direction). The spatial differences vanish, so the $\Psi$ force is real scalar multiplication of its current amplitude. Thus its successive scalar amplitudes obey
+\[
+b_{n+1}=k_n b_n-b_{n-1},\qquad k_n\in\mathbb R.
+\]
+The multiplier depends on evolving fields and is not frozen. The signed turn $T_n=\operatorname{Im}(\overline{b_n}b_{n+1})$ satisfies $T_n=T_{n-1}$, by substituting the recurrence and using conjugation. With $h>0$ and positive initial turn, the exact local forward-difference phase pairing is $Q_n=T_0\norm v^2/h>0$ at every step. Orthogonal components share that common factor, so their signed-charge fractions remain the squared half-angle weights throughout the live uniform trajectory. No approximation by a continuum derivative or assumption of uniform $\chi$ across both initial layers is needed; uniformity is per layer. This is not a theorem of stability of nearby nonuniform histories.
+
+\section{An independent face intensity calculation}
+For a distinct experiment on the infinite lattice, prescribe an initial axial $\chi$ and place four complex reference preparations on four neighboring faces of a central site: a quadrature pair for each analyzer sign. Leave a fifth face blank. In the second layer place a single-site transverse pulse $v$ and axial $\chi$. At each of the prepared faces the native one-step equation yields $s-r$ for its transverse pair, with signal $s=4h^2v$ and previous reference $r$. The coefficient follows from the weight-2 face contribution to the directed wedge energy at axial $\chi$ of magnitude 19. It is not a fitted detector coefficient.
+For one sign choose nonzero reference $r$ parallel to its eigenvector and another reference $ir$. Then subtracting the known separate powers from the corresponding measured squared intensities yields
+\begin{align}
+\norm{s-r}^2-\norm{s}^2-\norm r^2&=-2\operatorname{Re}\langle r,s\rangle,\\
+\norm{s-ir}^2-\norm{s}^2-\norm r^2&=-2\operatorname{Im}\langle r,s\rangle
+\end{align}
+(with the inner product conjugate-linear in the first argument).
+Squaring and adding the two contrasts and dividing by $4\norm{r}^2\norm{s}^2$ recovers $|\langle r,s\rangle|^2/(\norm{r}^2\norm{s}^2)$. The blank measures the signal power; both denominators are positive for nonzero input and $h>0$. Repeating for the opposite sign gives the same angular fractions, with examples $1,0$ at $0^\circ$, $3/4,1/4$ at $60^\circ$, $1/2,1/2$ at $90^\circ$, and $0,1$ at $180^\circ$. The theorem compares three different prepared settings at the same polarization; it does not identify their full histories. The spin filter is used in the reference construction, not evaluated by the intensity meter or fed back as a force.
+
+\section{A detector counterexample}
+The deterministic two-layer native update is $q_{n+1}=2q_n-q_{n-1}-h^2\nabla U(q_n)$ with the full $\Psi,\chi$ incident gradients. It determines the next layer and its inverse determines the previous layer from two consecutive future layers. Compose reflection through the central plane with changing the sign of the second internal component of both fields. This operation interchanges the opposed reference arms and commutes with the update. Consequently matched two-layer preparations remain matched, and exact exchange symmetry at any finite pair of layers is equivalent to initial symmetry.
+
+The central local transverse input $(w,0)$ has equal positive projected strengths $|w|^2/2$ on both analyzer signs. Prepare a second nonzero disturbance $t$ on the initial layer at an off-center site lying in the mirror plane. Use omission controls, each removing just one input before running the same map. At a positive arm the first input changes the first $\Psi$ component on layer 2 by $4h^2w$. The second input changes it at layer 3 by
+\[
+-\frac{2h^2}{19^2}\overline{\chi_2(\mathrm{arm})}
+\,\chi_2(\mathrm{input})\,t ,
+\]
+where the indicated $\chi_2$ factors are the axial components on layer 2. The second omission gives no earlier change at the arm. Both contrasts are nonzero for every sufficiently small positive step for each fixed nonzero preparation. The counterexample evolves uninterrupted, retaining both layers at each contact. The tests are amplitude contrasts, not universal intensity changes.
+
+At all times the two arm strengths are equal by symmetry. A deterministic history-dependent record rule that exchanges its labels when the full lab is swapped must return the unresolved record on a fixed history; returning either exclusive label would violate equivariance. Every strict-win sampling schedule consequently has zero wins on each side. The resolved-event fraction is undefined, not one half. This is a theorem about exactly matched histories and fair labels, not all detectors. Separately, infinite pigeonhole gives an elementary reset-trial counterexample to a claim of half frequencies for every arbitrary phase sequence: infinitely many distinct phases can be chosen among those giving one constant binary record. That corollary does not preclude typical sampling statistics or an ensemble supported by a justified preparation mechanism.
+
+\section{Formal endpoints and scope}
+LeanPool PR \href{https://github.com/LeanPool/lean-pool/pull/1497}{\#1497} merged at \href{https://github.com/LeanPool/lean-pool/tree/36004c138aac2ba2ff3e1aa886bcaca535280149}{36004c138aac...}. Its \texttt{C19Born/Submission.lean} contains \texttt{problem\_unique\_split}, \texttt{problem\_weights\_from\_action}, \texttt{problem\_all\_steps}, \texttt{problem\_combined}, \texttt{problem\_symmetry\_iff}, \texttt{problem\_two\_contacts}, and \texttt{problem\_equal\_weights\_no\_wins}. The latter two quantify over sufficiently small nonzero steps; the positive-step physical-use specialization is valid within that neighborhood. The source pin is \href{https://github.com/gpartin/LeanBornRuleDerivation/tree/08d5120fe813f947bc132ff80fb23327c572aada}{08d5120fe813...}; reproduce with Lean 4.36.0, the frozen Lake dependencies, and \texttt{python verify.py}. The verifier builds and audits compiled axioms and required dependencies.
+
+The square arises from quadratic phase pairing and reconstruction of two complex overlap quadratures, not from a stipulated stochastic transition. The action determines the model histories; selected analyzer and reference preparations determine the diagnostics. The unsolved extension is a physically justified mechanism producing mutually exclusive, persistent records, coupled to an independently justified preparation ensemble and counting all eligible trials. No randomness, collapse, classical probability measure, or detector threshold was used to claim that extension.
+\section*{Data availability, verification and disclosure}
+The cited public Lean files, pinned dependencies and accepted LeanPool artifact provide the machine-checkable mathematical record. The accepted submission is not experimental validation of the substrate. The manuscript was prepared with AI assistance from the public proof and explanatory documentation. The author attribution is to the owner of the cited research; the formal statements and limitations, not this narrative alone, define the demonstrated result.
+
+\begin{thebibliography}{9}
+\bibitem{core} G. D. Partin, \emph{C19Core}, action and stationarity, pin \href{https://github.com/gpartin/C19Core/tree/256162ba4119650411258c4776638458ad21a481}{256162ba4119...}, 2026.
+\bibitem{dirac} G. D. Partin, \emph{Lean LFM-to-Dirac Derivation}, \href{https://github.com/gpartin/LeanDiracDerivation}{public Lean repository}, 2026.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE 28, pp. 625--635 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{pauli} G. D. Partin, \emph{LeanPauliDerivation}, \href{https://github.com/LeanPool/lean-pool/pull/1488}{LeanPool PR 1488}, 2026.
+\bibitem{artifact} G. D. Partin, \emph{LeanBornRuleDerivation}, \href{https://github.com/gpartin/LeanBornRuleDerivation}{repository}; \href{https://github.com/LeanPool/lean-pool/pull/1497}{LeanPool PR 1497}, 2026.
+\end{thebibliography}
+\end{document}

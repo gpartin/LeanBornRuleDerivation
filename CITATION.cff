@@ -10,3 +10,14 @@ repository-code: "https://github.com/gpartin/LeanBornRuleDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+
+preferred-citation:
+  type: report
+  title: "Exact C19 Spin Fractions from Phase Charge and Face Intensity, with Limits on Deterministic Detector Counts"
+  authors:
+    - family-names: "Partin"
+      given-names: "Greg"
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  doi: "10.5281/zenodo.25642139"
+  url: "https://github.com/gpartin/LeanBornRuleDerivation/blob/main/paper/paper.pdf"
