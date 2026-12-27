@@ -121,3 +121,5 @@ Greg Partin (2026), **Exact C19 Spin Fractions from Phase Charge and Face Intens
 [Paper citation and license](paper/README.md).
 Published preprint: [DOI 10.5281/zenodo.25642139](https://doi.org/10.5281/zenodo.25642139).
 The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
