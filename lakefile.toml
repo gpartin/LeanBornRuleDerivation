@@ -7,12 +7,12 @@ name = "LeanBornRuleDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "08d4e14fc0b26857a08f631224cb58794a5abeae"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanPauliDerivation"
 git = "https://github.com/gpartin/LeanPauliDerivation.git"
-rev = "44f4b0594a02d47dbe24fd67efca352c0d8d0639"
+rev = "eafd496834b8dbd69543ee6ddbc3512b1dd192f8"
 
 [leanOptions]
 warningAsError = true
