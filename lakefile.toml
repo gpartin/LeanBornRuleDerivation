@@ -12,7 +12,7 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanPauliDerivation"
 git = "https://github.com/gpartin/LeanPauliDerivation.git"
-rev = "bea5d6705c7da761235d28df8f1968d893b83255"
+rev = "eafd496834b8dbd69543ee6ddbc3512b1dd192f8"
 
 [leanOptions]
 warningAsError = true

@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanPauliDerivation.git",
-      "rev": "bea5d6705c7da761235d28df8f1968d893b83255",
-      "inputRev": "bea5d6705c7da761235d28df8f1968d893b83255",
+      "rev": "eafd496834b8dbd69543ee6ddbc3512b1dd192f8",
+      "inputRev": "eafd496834b8dbd69543ee6ddbc3512b1dd192f8",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/leanheisenbergderivation.git",
-      "rev": "13f6be2bac4aa0ebc89d6c0aa97f52d17d92ef33",
-      "inputRev": "13f6be2bac4aa0ebc89d6c0aa97f52d17d92ef33",
+      "rev": "d4db001e354488dc94e33ba4712c8003ebfb1e3b",
+      "inputRev": "d4db001e354488dc94e33ba4712c8003ebfb1e3b",
       "subDir": null,
       "scope": "",
       "inherited": true,
