@@ -26,7 +26,7 @@ theorem positive_filter_eq (v w : UniformCell2) (hw : w ≠ 0) :
       (referenceLine w).starProjection (readInput v) := by
   unfold referenceLine
   rw [Submodule.starProjection_singleton ℂ, read_norm_sq, inner_readout]
-  apply WithLp.ext_iff.mpr
+  apply WithLp.ofLp_injective
   funext j
   change filter2 (axis w) 1 v j =
     ((conj (w 0) * v 0 + conj (w 1) * v 1) / (uniformCell2Density w : ℂ)) * w j
@@ -40,7 +40,7 @@ theorem positive_filter_eq (v w : UniformCell2) (hw : w ≠ 0) :
 theorem native_filters_sum (v w : UniformCell2) :
     readInput (filter2 (axis w) 1 v) + readInput (filter2 (axis w) (-1) v) =
       readInput v := by
-  apply WithLp.ext_iff.mpr
+  apply WithLp.ofLp_injective
   funext j
   change filter2 (axis w) 1 v j + filter2 (axis w) (-1) v j = v j
   unfold filter2
