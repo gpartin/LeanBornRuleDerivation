@@ -3,11 +3,8 @@ Copyright (c) 2027 G. D. Partin. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
-module
-
-public import LeanBornRuleDerivation.ActionWeights
-public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
-public import Mathlib.MeasureTheory.MeasurableSpace.Instances
+import LeanBornRuleDerivation.ActionWeights
+import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
 
 /-!
 # Comparison with an independent finite projective measurement
@@ -24,7 +21,6 @@ This compares mathematical weights. It does not assume or derive a physical
 sample distribution, exclusive detector records or observed frequencies.
 -/
 
-@[expose] public section
 noncomputable section
 namespace C19Born.PhyslibComparison
 open LeanDirac C19Pauli C19Born.Angles
