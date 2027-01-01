@@ -4,6 +4,7 @@ import LeanBornRuleDerivation.Contacts
 import LeanBornRuleDerivation.Records
 import LeanBornRuleDerivation.PhyslibComparison
 import LeanBornRuleDerivation.TauCetiComparison
+import LeanBornRuleDerivation.MathlibProjectionComparison
 
 noncomputable section
 namespace C19Born

@@ -232,3 +232,43 @@ run_cmd do
 #print axioms C19Born.TauCetiComparison.native_charge_to_reference_ray
 #check C19Born.TauCetiComparison.complex_reference_witness
 #print axioms C19Born.TauCetiComparison.complex_reference_witness
+
+#check C19Born.MathlibProjectionComparison.positive_filter_eq
+#print axioms C19Born.MathlibProjectionComparison.positive_filter_eq
+#check C19Born.MathlibProjectionComparison.negative_filter_eq
+#print axioms C19Born.MathlibProjectionComparison.negative_filter_eq
+#check C19Born.MathlibProjectionComparison.independent_projection_pair
+#print axioms C19Born.MathlibProjectionComparison.independent_projection_pair
+#check C19Born.MathlibProjectionComparison.independent_norm_partition
+#print axioms C19Born.MathlibProjectionComparison.independent_norm_partition
+#check C19Born.MathlibProjectionComparison.native_charge_to_projector_norms
+#print axioms C19Born.MathlibProjectionComparison.native_charge_to_projector_norms
+#check C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities
+#print axioms C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities
+
+run_cmd do
+  let env ← getEnv
+  for (root, required) in [(``C19Born.MathlibProjectionComparison.positive_filter_eq, [``Submodule.starProjection_singleton, ``C19Born.Angles.axis]),
+      (``C19Born.MathlibProjectionComparison.negative_filter_eq, [``Submodule.starProjection_add_starProjection_orthogonal]),
+      (``C19Born.MathlibProjectionComparison.independent_projection_pair, [``Submodule.isSymmetricProjection_starProjection, ``Submodule.starProjection_add_starProjection_orthogonal]),
+      (``C19Born.MathlibProjectionComparison.independent_norm_partition, [``Submodule.norm_sq_eq_add_norm_sq_starProjection]),
+      (``C19Born.MathlibProjectionComparison.native_charge_to_projector_norms, [``C19Born.Angles.component_ratio, ``C19Born.Angles.agreement]),
+      (``C19Born.MathlibProjectionComparison.independent_projector_ray_probabilities, [``C19Born.TauCetiComparison.native_charge_to_reference_ray, ``C19Born.MathlibProjectionComparison.native_charge_to_projector_norms])] do
+    let mut todo := [root]
+    let mut seen : NameSet := {}
+    while !todo.isEmpty do
+      let n := todo.head!
+      todo := todo.tail!
+      if seen.contains n then continue
+      seen := seen.insert n
+      if let some ci := env.find? n then
+        for d in ci.getUsedConstantsAsSet do
+          if !seen.contains d then todo := d :: todo
+    for k in required do
+      unless seen.contains k do throwError "{root} no longer uses {k}"
+    logInfo m!"Verified independent operator dependencies of {root}"
+
+#check C19Born.MathlibProjectionComparison.coordinate_native_outcomes
+#print axioms C19Born.MathlibProjectionComparison.coordinate_native_outcomes
+#check C19Born.MathlibProjectionComparison.coordinate_projection_probability
+#print axioms C19Born.MathlibProjectionComparison.coordinate_projection_probability
