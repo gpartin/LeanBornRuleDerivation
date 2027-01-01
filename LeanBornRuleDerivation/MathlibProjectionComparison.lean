@@ -3,18 +3,14 @@ Copyright (c) 2027 G. D. Partin. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
-module
-
-public import LeanBornRuleDerivation.TauCetiComparison
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import LeanBornRuleDerivation.TauCetiComparison
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-! Exact independent orthogonal projections for both native rest-input
 spin filters. The reference complex amplitudes determine the native axis
 and the external one-dimensional subspace before either projection is
 evaluated. This is a two-outcome mathematical weight comparison; it does
 not derive a physical detector event or probability distribution. -/
-
-@[expose] public section
 
 noncomputable section
 namespace C19Born.MathlibProjectionComparison
