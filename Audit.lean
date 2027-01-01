@@ -188,3 +188,37 @@ run_cmd do
 #print axioms C19Born.PhyslibComparison.imported_born_weights
 #check C19Born.PhyslibComparison.unequal_independent_weights
 #print axioms C19Born.PhyslibComparison.unequal_independent_weights
+
+#check C19Born.TauCetiComparison.native_charge_to_ray
+#print axioms C19Born.TauCetiComparison.native_charge_to_ray
+#check C19Born.TauCetiComparison.complete_probability_mass
+#print axioms C19Born.TauCetiComparison.complete_probability_mass
+#check C19Born.TauCetiComparison.native_charge_range
+#print axioms C19Born.TauCetiComparison.native_charge_range
+#check C19Born.TauCetiComparison.native_charge_zero_iff
+#print axioms C19Born.TauCetiComparison.native_charge_zero_iff
+#check C19Born.TauCetiComparison.native_charge_one_iff
+#print axioms C19Born.TauCetiComparison.native_charge_one_iff
+#check C19Born.TauCetiComparison.unequal_native_ray_weights
+#print axioms C19Born.TauCetiComparison.unequal_native_ray_weights
+
+run_cmd do
+  let env ← getEnv
+  for (root, required) in [(``C19Born.TauCetiComparison.native_charge_to_ray, [``C19Born.Angles.charge_at_rest, ``C19Born.Angles.componentCharge, ``Projectivization.rayTransitionProbability_mk, ``LeanEinstein.V37Substrate.action]),
+      (``C19Born.TauCetiComparison.native_charge_range, [``Projectivization.rayTransitionProbability_nonneg, ``Projectivization.rayTransitionProbability_le_one]),
+      (``C19Born.TauCetiComparison.native_charge_zero_iff, [``Projectivization.rayTransitionProbability_mk_eq_zero_iff]),
+      (``C19Born.TauCetiComparison.native_charge_one_iff, [``Projectivization.rayTransitionProbability_eq_one_iff]),
+      (``C19Born.TauCetiComparison.unequal_native_ray_weights, [``C19Born.TauCetiComparison.native_charge_to_ray])] do
+    let mut todo := [root]
+    let mut seen : NameSet := {}
+    while !todo.isEmpty do
+      let n := todo.head!
+      todo := todo.tail!
+      if seen.contains n then continue
+      seen := seen.insert n
+      if let some ci := env.find? n then
+        for d in ci.getUsedConstantsAsSet do
+          if !seen.contains d then todo := d :: todo
+    for k in required do
+      unless seen.contains k do throwError "{root} no longer uses {k}"
+    logInfo m!"Verified independent target dependencies of {root}"

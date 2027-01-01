@@ -123,3 +123,7 @@ Published preprint: [DOI 10.5281/zenodo.25642139](https://doi.org/10.5281/zenodo
 The manuscript is licensed under CC BY-NC-ND 4.0; the existing code license is unchanged.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Independent TauCeti target
+
+The nonzero native prepared rest amplitudes define a projective ray. The component-to-total action charge on cube axis zero is compared with the independently defined TauCeti ray transition probability on the corresponding coordinate line for any nonzero input. The range, zero/one cases and a non-normalized unequal-input witness are explicit. This is a weight identity, not a physical measurement-frequency or exclusive-record theorem. The pinned library is [TauCeti 8da081f](https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8). See [`TauCetiComparison.lean`](LeanBornRuleDerivation/TauCetiComparison.lean). The earlier Physlib comparison remains unchanged.
