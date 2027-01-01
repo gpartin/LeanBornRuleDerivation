@@ -3,9 +3,11 @@ Copyright (c) 2027 G. D. Partin. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 Authors: G. D. Partin
 -/
-import LeanBornRuleDerivation.ActionWeights
-import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
-import Mathlib.MeasureTheory.MeasurableSpace.Instances
+module
+
+public import LeanBornRuleDerivation.ActionWeights
+public import PhyslibAlpha.ProbabilisticTheory.HilbertSpace.OrthonormalMeasurement
+public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 
 /-!
 # Comparison with an independent finite projective measurement
@@ -22,6 +24,7 @@ This compares mathematical weights. It does not assume or derive a physical
 sample distribution, exclusive detector records or observed frequencies.
 -/
 
+@[expose] public section
 noncomputable section
 namespace C19Born.PhyslibComparison
 open LeanDirac C19Pauli C19Born.Angles
@@ -58,7 +61,8 @@ theorem orthonormal_coordinates : Orthonormal ℂ coordinateBasis :=
 
 theorem coordinate_inner (v : UniformCell2) (j : Fin 2) :
     ⟪coordinateBasis j, readInput v⟫_ℂ = v j := by
-  simp [coordinateBasis, readInput]
+  rw [coordinateBasis, EuclideanSpace.inner_single_left]
+  simp [readInput]
 
 /-- Actual PhyslibAlpha measurement in a complete orthonormal basis. -/
 def coordinateMeasurement :=
@@ -68,8 +72,8 @@ def coordinateMeasurement :=
 actual normalized complex input. No probabilities are chosen by hand. -/
 def importedProbability (v : UniformCell2) (hv : uniformCell2Density v = 1)
     (j : Fin 2) : ℝ :=
-  (UnitalPositiveLinearMap.ofVec (unitInput v hv))
-    ⟨coordinateMeasurement {j} (measurableSet_singleton j)⟩
+  UnitalPositiveLinearMap.expectation (UnitalPositiveLinearMap.ofVec (unitInput v hv))
+    (coordinateMeasurement {j} (measurableSet_singleton j))
 
 theorem imported_probability_eq (v : UniformCell2) (hv : uniformCell2Density v = 1)
     (j : Fin 2) : importedProbability v hv j = Complex.normSq (v j) := by
