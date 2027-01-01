@@ -183,3 +183,8 @@ run_cmd do
     for k in required do
       unless seen.contains k do throwError "{root} no longer uses {k}"
     logInfo m!"Verified dependencies of {root} ({required.length} required links)"
+
+#check C19Born.PhyslibComparison.imported_born_weights
+#print axioms C19Born.PhyslibComparison.imported_born_weights
+#check C19Born.PhyslibComparison.unequal_independent_weights
+#print axioms C19Born.PhyslibComparison.unequal_independent_weights
