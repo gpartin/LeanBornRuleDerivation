@@ -208,7 +208,10 @@ run_cmd do
       (``C19Born.TauCetiComparison.native_charge_range, [``Projectivization.rayTransitionProbability_nonneg, ``Projectivization.rayTransitionProbability_le_one]),
       (``C19Born.TauCetiComparison.native_charge_zero_iff, [``Projectivization.rayTransitionProbability_mk_eq_zero_iff]),
       (``C19Born.TauCetiComparison.native_charge_one_iff, [``Projectivization.rayTransitionProbability_eq_one_iff]),
-      (``C19Born.TauCetiComparison.unequal_native_ray_weights, [``C19Born.TauCetiComparison.native_charge_to_ray])] do
+      (``C19Born.TauCetiComparison.unequal_native_ray_weights, [``C19Born.TauCetiComparison.native_charge_to_ray]),
+      (``C19Born.TauCetiComparison.native_ray_angle, [``Projectivization.rayTransitionProbability_mk, ``C19Born.Angles.axis]),
+      (``C19Born.TauCetiComparison.native_charge_to_reference_ray, [``C19Born.Angles.component_ratio, ``C19Born.Angles.aligned_share, ``C19Born.TauCetiComparison.native_ray_angle]),
+      (``C19Born.TauCetiComparison.complex_reference_witness, [``C19Born.TauCetiComparison.native_charge_to_reference_ray])] do
     let mut todo := [root]
     let mut seen : NameSet := {}
     while !todo.isEmpty do
@@ -222,3 +225,10 @@ run_cmd do
     for k in required do
       unless seen.contains k do throwError "{root} no longer uses {k}"
     logInfo m!"Verified independent target dependencies of {root}"
+
+#check C19Born.TauCetiComparison.native_ray_angle
+#print axioms C19Born.TauCetiComparison.native_ray_angle
+#check C19Born.TauCetiComparison.native_charge_to_reference_ray
+#print axioms C19Born.TauCetiComparison.native_charge_to_reference_ray
+#check C19Born.TauCetiComparison.complex_reference_witness
+#print axioms C19Born.TauCetiComparison.complex_reference_witness
